@@ -6,6 +6,9 @@ date:       2023-12-12
 author:     SF
 header-img: img/Embedding-post-bg.jpeg
 catalog: true
+topics: [AI技术]
+summary: 从 one-hot 编码到 Word2Vec，结合 NNLM、CBOW 和 Skip-gram，梳理一个词如何变成模型可以计算的向量。
+figure: vectors
 tags:
     - Embedding
     - LLM
@@ -180,7 +183,7 @@ $$PP(W) = P(w_1w_2w_3...w_N)^{- \frac{1}{N}}$$
 #### 2.2 NNLM及RNNLM
 NNLM模型作为利用神经网络训练词向量用于语言处理的先驱之作，其利用一个简单的神经网络来进行词向量的训练，利用N-gram范式进行NLP。
 
-![NNLM示意图](./images/embedding/NNLM.jpg)
+![NNLM示意图](/img/embedding/NNLM.jpg)
 
 
 NNLM的整个流程可以概括为：
@@ -189,13 +192,13 @@ NNLM的整个流程可以概括为：
 用公式表示就是：
 $$P(x_i) = Softmax[ \textbf{H}[tanh(\textbf{W}(concat(x_1,x_2,...,x_{i-1})) + b_1)] + b_2]$$
 
-![NNLM结构图](./images/embedding/NNLM2.png)
+![NNLM结构图](/img/embedding/NNLM2.png)
 
 其实，上面所提到的投影矩阵(projection matrix)就是embedding的最早模样。embedding就相当于一个大表，里面有着词库中每个单词对应的词向量，通过ont-hot编码可以直接得到每个单词的词向量。但是在NNLM中，并没有将这个矩阵参数作为训练参数加入训练。
 
 同样的RNNLM与上面的不同在于，RNNLM的输入有两部分，包含前i-1轮预测信息和单词信息的隐藏状态$h_{i-1}$和第i-1个单词$x_{i-1}$。其余部分并没有改变，模型演示图如下：
 
-![RNNLM示意图](./images/embedding/RNNLM.png)
+![RNNLM示意图](/img/embedding/RNNLM.png)
 
 #### 2.3 word2vec
 好了，说了这么多的前人智慧，我们终于来介绍了word2vec。在word2vec的首发论文中，主要提到三个成果：
@@ -214,12 +217,12 @@ $$P(x_i) = Softmax[ \textbf{H}[tanh(\textbf{W}(concat(x_1,x_2,...,x_{i-1})) + b_
 
 CBOW的模型训练方式如图：
 
-![CBOW示意图](./images/embedding/CBOW.png)
+![CBOW示意图](/img/embedding/CBOW.png)
 
 具体的流程可以概括为：
 > 1 制作语料库 -- 2 制作训练数据 -- 3 one-hot编码 -- 4 查找embedding大表 -- 5 加和平均 -- 6 激活函数tanh -- 7 隐藏层 -- 8 softmax激活函数 -- 9 得到结果，计算损失，继续训练
 
-![](./images/embedding/CBOW1.png)
+![](/img/embedding/CBOW1.png)
 
 这里，4和7步本质上都是矩阵运算过程。而这个矩阵本身，其实都可以看成是词向量embedding表。4处好理解，7处我们可以理解为，得到了前面的词的向量信息$s_{i-1}$，我们到中心词向量中去找到和向量$s_{i-1}$最为相关的向量，这个向量本应就是目标词的词向量。而整个的匹配过程，就是寻找向量和矩阵的每一列的内积结果最大值。
 
@@ -228,7 +231,7 @@ CBOW的模型训练方式如图：
 ##### 2.3.2 Skip-Gram实现
 skip-Gram的训练过程正好和CBOW相反，过程如图：
 
-![](./images/embedding/Skip.png)
+![](/img/embedding/Skip.png)
 
 从图上我们可以看出来，这种训练方式能够产生更多的数据，因此当训练数据较少时，通常采取的就是Skip-gram范式。
 
@@ -243,13 +246,13 @@ skip-Gram的训练过程正好和CBOW相反，过程如图：
 
 hierarchical softmax 即层次softmax技术，以下简称H-softmax，其核心思想就是利用多个sigmoid来代替softmax,将复杂度从指数级将为线性的。在我看来，其实现方式和决策数很像，从并查集反过来变成一棵二叉树。请看下图。
 
-![二叉树形式](./images/embedding/H-softmax.png)
+![二叉树形式](/img/embedding/H-softmax.png)
 
 本质上模型训练的过程是为了计算出各个词的概率。那么利用softmax就是先将所有词的概率都算出来然后找到最大的，这样的计算复杂度就是O(N)；而H-softmax的思想就是，不需要将所有的词的概率都计算出来，只需要设置一个阈值，当发现某个词的概率大于阈值时则说明就是这个词，不需要再计算其他的了。那么在哈夫曼树中，只有往左和往右两条路，阈值设置为0.5.这就构成了一个决策二叉树模型，每次我都从两个中选择出一个。而这样还是会遍历所有的值，复杂度是$O(\log_{2}{N})$;但是这存在一个问题就是，每个词都要经过一样深度的决策树。但是实际上不同词的决策难度是不一样的，比如一首诗，知道上句，下一句极大可能就确定了，而二叉树还需要经过多次的决策才可以，明显不是最优的。
 
 于是，哈夫曼树就出现了。这种带有权重的二叉树，将最有可能出现的词放在更靠近树根部的位置，极少出现的词放在树的叶子节点处。这样构建的哈夫曼树的复杂度就变成了$O(\log_{2}{N})$。这就是H-softmax最核心的知识。从下图中可以看出，从完全二叉树到哈夫曼树的转变过程。
 
-![Huffman](./images/embedding/H-softmax1.png)
+![Huffman](/img/embedding/H-softmax1.png)
 
 而实际中，这个概率是怎么样计算的呢，以skip-gram为例，公式如下：
 

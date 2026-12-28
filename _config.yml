@@ -5,7 +5,7 @@ header-img: img/post-bg-myown.png
 email: song_fei@sjtu.edu.cn
 description: "SF"
 keyword: "我的博客"
-url: "http://SBF-2.github.io"          # your host, for absolute URL
+url: "https://sbf-2.github.io"          # your host, for absolute URL
 baseurl: ""      # for example, '/blog' if your blog hosted on 'host/blog'
 github_repo: "https://github.com/SBF-2/SBF-2.github.io.git" # you code repository
 
@@ -31,15 +31,15 @@ github_username:    SBF-2
 # Build settings
 # from 2016, 'pygments' is unsupported on GitHub Pages. Use 'rouge' for highlighting instead.
 permalink: pretty
-paginate: 10
-exclude: ["less","node_modules","Gruntfile.js","package.json","README.md"]
+topics: [AI技术, 财政金融, 公司拆解]
+exclude: ["_posts/*.pdf","less","node_modules","Gruntfile.js","package.json","README.md"]
 anchorjs: true                          # if you want to customize anchor. check out line:181 of `post.html`
 
 
 
 # Gems
 # from PR#40, to support local preview for Jekyll 3.0
-gems: [jekyll-paginate]
+
 
 
 

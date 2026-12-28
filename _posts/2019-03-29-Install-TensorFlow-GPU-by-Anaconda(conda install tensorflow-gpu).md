@@ -6,6 +6,9 @@ date:       2019-03-29
 author:     Wang Pei
 header-img: img/art-Anaconda-TensorFlow.jpg
 catalog: true
+topics: [AI技术]
+summary: 从安装 Anaconda、创建独立环境到安装 TensorFlow GPU 版本，记录 Ubuntu 下的配置步骤和命令。本文基于 2019 年的软件环境。
+figure: layers
 tags:
     - ubuntu
     - TensorFlow
