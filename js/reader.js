@@ -14,3 +14,31 @@ if (toc) {
   toc.open = desktop.matches;
   desktop.addEventListener('change', e => { toc.open = e.matches; });
 }
+
+const article = document.querySelector('article');
+const typeface = document.querySelector('#typeface');
+function setFont(sans) {
+  article.classList.toggle('sans', sans);
+  typeface.textContent = sans ? '黑体' : '宋体';
+  typeface.title = sans ? '切换到宋体' : '切换到黑体';
+}
+try { setFont(localStorage.getItem('sf-font') === 'sans'); } catch { setFont(false); }
+typeface.hidden = false;
+typeface.onclick = () => {
+  setFont(!article.classList.contains('sans'));
+  try { localStorage.setItem('sf-font', article.classList.contains('sans') ? 'sans' : 'serif'); } catch {}
+};
+
+// Kramdown converts double dollars to TeX delimiters before the page reaches the browser.
+if (window.renderMathInElement) {
+  renderMathInElement(article, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$', right: '$', display: false}
+    ],
+    ignoredClasses: ['no-math', 'katex'],
+    throwOnError: false
+  });
+}

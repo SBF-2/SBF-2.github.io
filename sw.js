@@ -106,6 +106,21 @@ self.addEventListener('activate',  event => {
  *  void respondWith(Promise<Response> r);
  */
 self.addEventListener('fetch', event => {
+  // Refresh article HTML on navigation and retain the last copy for offline reading.
+  if (event.request.mode === 'navigate' && /^\/\d{4}\/\d{2}\/\d{2}\//.test(new URL(event.request.url).pathname)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(RUNTIME);
+      try {
+        const response = await fetch(event.request, {cache: 'reload'});
+        if (response.ok) await cache.put(event.request, response.clone()).catch(() => {});
+        return response;
+      } catch {
+        return (await cache.match(event.request)) || caches.match('offline.html');
+      }
+    })());
+    return;
+  }
+  if (new URL(event.request.url).pathname.startsWith('/assets/')) return;
   // logs for debugging
   console.log(`fetch ${event.request.url}`)
   //console.log(` - type: ${event.request.type}; destination: ${event.request.destination}`)

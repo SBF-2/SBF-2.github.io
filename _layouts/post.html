@@ -11,15 +11,17 @@ layout: null
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="alternate" type="application/rss+xml" href="{{ '/feed.xml' | relative_url }}">
   <link rel="stylesheet" href="{{ '/css/syntax.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/css/reader.css' | relative_url }}">
-  <script defer src="{{ '/js/reader.js' | relative_url }}"></script>
-  {% if content contains '$' or content contains '(' or content contains '[' %}
-  <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{ignoreHtmlClass:'no-math'}};</script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+  <link rel="stylesheet" href="{{ '/assets/reading/serif.css' | relative_url }}">
+  {% if page.math != false %}
+  <link rel="stylesheet" href="{{ '/assets/katex/katex.min.css' | relative_url }}">
+  <script defer src="{{ '/assets/katex/katex.min.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/katex/auto-render.min.js' | relative_url }}"></script>
   {% endif %}
+  <link rel="stylesheet" href="{{ '/css/reader.css' | relative_url }}?v=2">
+  <script defer src="{{ '/js/reader.js' | relative_url }}?v=2"></script>
 </head>
 <body>
-<nav><a class="brand" href="{{ '/' | relative_url }}"><i></i>SF’s Blog</a><a href="{{ '/' | relative_url }}">← 全部文章</a><button onclick="window.print()">打印 / PDF</button></nav>
+<nav><a class="brand" href="{{ '/' | relative_url }}"><i></i>SF’s Blog</a><a href="{{ '/' | relative_url }}">← 全部文章</a><button id="typeface" aria-label="切换正文字体" hidden>宋体</button><button onclick="window.print()">打印 / PDF</button></nav>
 <main>
   <header>
     <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time> · {{ page.author | default: 'SF' | escape }}
