@@ -1,0 +1,24 @@
+发表与修订
+复制「文章模板.md」到 _posts，改名为 YYYY-MM-DD-英文短名.md。首次发布可在 YAML 顶部写 date 指定时间和时区，例如 date: 2023-12-12 09:00:00 +0800。旧文修改保留原文件名、date、permalink 和 slug。当前两篇文章只指定了日期，沿用原值。
+
+图片
+每篇单独建目录，如 img/posts/annual-report/。图表截图用 PNG，照片用 JPG 或 WebP。采用小写英文、数字和短横线，大小写和扩展名要完全匹配。图片和文章同一次提交。勿用本地磁盘路径、_posts/images、Obsidian 双链或临时外链。
+
+![年度收入变化](/img/posts/annual-report/revenue.png)
+
+需要图注时使用以下完整 HTML 片段，前后各留一行空白。
+
+<figure>
+  <img src="/img/posts/annual-report/revenue.png" alt="年度收入从 120 万元增至 150 万元" loading="lazy">
+  <figcaption>图 1　年度收入，单位为万元</figcaption>
+</figure>
+
+表格
+优先用 Markdown，前后空一行，表头下一行是对齐标记，数字列用 ---:。单元格里的竖线写成 \|。需要合并单元格时用 HTML table。手机端宽表在表格内部横向滚动。保留 CSV 或 Excel 原稿供更新，避免把整张表截图当正文。
+
+发布检查（在博客仓库根目录、已安装 Jekyll 的环境执行）
+jekyll build --destination /tmp/sf-blog-check
+python3 _tools/check_images.py /tmp/sf-blog-check
+git status --short
+
+检查程序验证生成的日期路径文章中的本地 img 文件名与路径，不能判断远程图床、损坏文件或 Git 是否已跟踪图片。提交前确认新增图和 Markdown 都已加入 Git。旧仓库的 _site 是历史输出，不要直接在里面写文章。

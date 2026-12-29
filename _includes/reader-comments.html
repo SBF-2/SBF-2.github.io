@@ -1,0 +1,7 @@
+<script>
+  window.disqus_config = function () {
+    this.page.url = {{ page.url | absolute_url | jsonify }};
+    this.page.identifier = {{ page.id | jsonify }};
+  };
+</script>
+<script async src="https://{{ site.disqus_username }}.disqus.com/embed.js"></script>

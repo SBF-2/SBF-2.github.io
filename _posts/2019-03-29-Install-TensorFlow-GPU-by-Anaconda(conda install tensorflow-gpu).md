@@ -17,11 +17,6 @@ tags:
 ---
 
 
-# Install TensorFlow-GPU by Anaconda (conda install tensorflow-gpu)
-
-It might be the simplest way to install Tensorflow or Tensorflow-GPU by conda install in the conda environment  
---
-
 Nowadays, there are many tutorials that instruct how to install tensorflow or tensorflow-gpu. However, some people may feel it too complex just like me, because in those ways, you should download and install [NVIDIA drivers](https://www.nvidia.com/Download/index.aspx?lang=en-us), and then download and install [CUDA](https://developer.nvidia.com/cuda-downloads) (users need to pay attention to the version), afterwards you may sign an agreement and download cuDNN in [NVIDIA Developer](https://developer.nvidia.com/cudnn). Next, install python, and pip install tensorflow-gpu and so on. It's not esay for developer to do these, let alone it might causes some other error such as **version not match**, or **conflict between other python libraries** and so on. Moreover, if you want to [install tensorflow by compilation](https://www.tensorflow.org/install/gpu), it may take much more time.  
 
 Thus I strongly reconmend you not to do this, there's a much easier way to install this. Please read the following article.
@@ -55,7 +50,7 @@ Run the command below:
 ```bash
 conda create -n tf
 ```
-![picture1](/img/20190328post.jpg)
+<!-- Missing original screenshot: ![picture1](/img/20190328post.jpg) -->
 
 'tf' is the name of your new conda environment, you can try other names as your own interest.
 
@@ -67,7 +62,7 @@ First, you need to change to the env you have just built by conda:
 ```bash
 source activete tf
 ```
-![picture2](/img/20190328post2.jpg)  
+<!-- Missing original screenshot: ![picture2](/img/20190328post2.jpg)   -->
 
 For Chinese users, before starting the installation, you may change the source of conda as the same reason before. For more details, read the webcite of [Tsinghua Mirror](https://mirror.tuna.tsinghua.edu.cn/help/anaconda/).
 Chinese users should type in this:
@@ -82,7 +77,7 @@ Afterwards, type in the command to install TensorFlow you need:
 ```bash
 conda install tensorflow-gpu
 ```
-![picture3](/img/20190328post3.jpg)  
+<!-- Missing original screenshot: ![picture3](/img/20190328post3.jpg)   -->
 
 If you want to install a specific version of tensorflow-gpu or cpu veison, you can change the command like this:
 ```bash
@@ -92,7 +87,6 @@ conda install tensorflow  #if you want to install cpu version
 After anaconda solve the environment, you just need to type in 'y' to confirm the installation.  
 
 Anaconda will **automatically** install other libs and toolkits needed by tensorflow(e.g. CUDA, and cuDNN), so you have no need to worry about this.
---
 
 Type in `python` to enter the python environment.
 ```python

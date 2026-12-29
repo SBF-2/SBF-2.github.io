@@ -1,0 +1,30 @@
+:root{--ink:#252623;--paper:#fdfcf9;--rust:#ac4224;--rule:#e7e4dc;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}
+nav,.meta,footer{display:flex;align-items:center;gap:18px;color:#686965;font-size:14px}
+nav{max-width:1120px;margin:auto;padding:17px 0;border-bottom:1px solid var(--rule);width:92%}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:bold 25px Georgia;color:var(--ink);letter-spacing:-1px}
+i{width:27px;height:27px;background:repeating-conic-gradient(#e15831 0deg 15deg,transparent 15deg 30deg);border-radius:50%}
+a,button{color:var(--rust);text-decoration:none;cursor:pointer}button{font:inherit;background:none;padding:0;border:0}a:hover,button:hover,article a{text-decoration:underline;text-underline-offset:4px}
+main{max-width:720px;width:calc(100% - 40px);margin:64px auto 96px;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--rule);padding-bottom:28px;margin-bottom:34px}
+.meta{gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+header h1{font-size:clamp(28px,4vw,38px);line-height:1.35;letter-spacing:-.035em;margin:14px 0;text-wrap:balance}
+header p{font-size:17px;color:#61635e;line-height:1.85;margin:0 0 15px}
+.tag,article :not(pre)>code{font-size:.86em;background:#f1efe9;padding:3px 8px;border-radius:5px;color:#565751}.tag{display:inline-block;margin:4px 4px 0 0}
+article{font:18px/1.95 Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif}
+article p{margin:1.25em 0}article :is(h1,h2,h3,h4,h5,h6){font-family:var(--sans);line-height:1.45;scroll-margin-top:32px;margin:1.9em 0 .6em;text-wrap:pretty}
+article h1{font-size:1.53em}article h2{font-size:1.36em}article h3{font-size:1.19em}article h4,article h5{font-size:1.04em}article>:first-child{margin-top:0}
+article :is(ul,ol){padding-left:1.6em}article li+li{margin-top:.4em}article li::marker{color:var(--rust)}
+blockquote{border-left:3px solid #c67554;padding:1px 1.2em;margin:1.6em 0;background:#f7f4ee;color:#55534b}hr{border:none;border-top:1px solid var(--rule);margin:2em 0}
+figure{margin:2em 0}.highlight{margin:1.5em 0}article img{display:block;max-width:100%;height:auto;margin:1.6em auto;border-radius:5px}figure img{margin:0 auto}figcaption,caption{font:14px/1.65 var(--sans);text-align:center;color:#66645b;padding:10px 0}
+pre,article table,article mjx-container[display=true],article mjx-container[jax]:not([display]){max-width:100%;overflow-x:auto}
+article mjx-container[jax]:not([display]){display:inline-block;vertical-align:middle;padding:.22em 0}
+pre{background:#f2f1ec;padding:18px;border-radius:8px;font:15px/1.7 Menlo,Consolas,monospace;white-space:pre}pre code{font:inherit}
+article table{display:block;width:fit-content;margin:1.7em auto;border-collapse:collapse;font:15px/1.65 var(--sans);font-variant-numeric:tabular-nums}
+th,td{padding:10px 16px;border-bottom:1px solid var(--rule);min-width:6em;overflow-wrap:normal}th{background:#ece9e1;text-align:left}tr:nth-child(even){background:#f7f5ef}
+details{margin:0 0 36px;font-size:14px}summary{cursor:pointer;font-weight:600}details a{display:block;padding:4px 0;color:#63625e}details a:hover{color:var(--rust)}
+@media(min-width:1230px){details{position:sticky;top:36px;float:right;margin-right:-230px;width:192px;max-height:80vh;overflow:auto;border-left:1px solid var(--rule);padding-left:18px}summary{margin-bottom:10px}}
+footer{border-top:1px solid var(--rule);margin:60px 0 35px;padding-top:24px;flex-wrap:wrap;justify-content:space-between}footer a{max-width:100%}
+@media(max-width:650px){nav{font-size:13px;gap:12px}.brand{font-size:21px;gap:6px}i{width:20px;height:20px}main{margin-top:32px}article{font-size:17px;line-height:1.88}header p{font-size:16px}pre,article table{font-size:14px}}
+@media print{nav,footer,details,#disqus_thread{display:none}body{background:white}main{margin:0;width:auto;max-width:none}article{font-size:11pt}pre{white-space:pre-wrap}article table{display:table;width:100%;font-size:9pt}td,th{min-width:0;padding:4px;overflow-wrap:anywhere}img,tr{break-inside:avoid}}
